@@ -1,9 +1,9 @@
-import os, bisect
-file, = os.listdir('/input')
-out = open('/output/' + file[:-2] + 'out', 'w')
-for line in list(open('/input/' + file))[2::2]:
-    rows = []
-    for value in [int(token) for token in line.split()]:
-        start = bisect.bisect_left(rows, value)
-        rows[start:start + 1] = [value]
-    print(len(rows), file=out)
+import bisect, os
+name, = os.listdir('/input')
+out = open('/output/' + name[:-2] + 'out', 'w')
+for row in list(open('/input/' + name))[2::2]:
+    items = []
+    for number in [int(token) for token in row.split()]:
+        start = bisect.bisect_left(items, number)
+        items[start:start + 1] = [number]
+    print(len(items), file=out)
